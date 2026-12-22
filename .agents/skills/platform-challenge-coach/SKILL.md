@@ -18,10 +18,10 @@ staff/platform engineering interviews at RevenueCat, Stripe, PostHog, Vercel, an
 
 ## Repository Layout
 
-This project organizes challenges under topic-based directories under `platform/<topic>/`:
+This project organizes platform challenges under topic-based directories under `platform_challenges/<topic>/` (alongside `algo/` for algorithm practice and `bug_bounty/` for bug bounty & agentic code review practice):
 
 ```
-platform/
+platform_challenges/
 ├── resilience/          (refactored — HTTP patterns, health-aware)
 │   ├── circuitbreaker/   HTTP Circuit Breaker       (state machine, health checks, half-open)
 │   ├── ratelimiter/      Rate Limiter               (sliding window / token bucket, configurable backend)
@@ -51,7 +51,7 @@ platform/
 └── experiment/           (reference only, not a challenge)
 ```
 
-Each challenge's files live in a **single directory** under `platform/<topic>/<challenge>/` — no separate test tree.
+Each challenge's files live in a **single directory** under `platform_challenges/<topic>/<challenge>/` — no separate test tree.
 
 **Next challenge number**: Scan existing topic directories. New challenges go under the appropriate topic:
 `resilience/`, `distributed/`, `api/`, `concurrency/`, `datastructures/`, or `observability/`.
@@ -62,7 +62,7 @@ Use lowercase directory names (e.g., `distributed/idempotencyengine/`).
 Every challenge produces exactly **4 files**:
 
 ```
-platform/<topic>/<challenge>/
+platform_challenges/<topic>/<challenge>/
 ├── challenge_name.py              # ABC (or Protocol) with factory + nested types
 ├── challenge_name_impl.py         # Implementation skeleton (all methods raise NotImplementedError)
 ├── guidelines.md                  # Live-coding interview guide (10 sections)
@@ -78,7 +78,7 @@ platform/<topic>/<challenge>/
 
 | Component | Convention | Examples |
 |---|---|---|
-| **Package/Module** | `platform.<topic>.<challenge>` | `distributed.idempotencyengine`, `resilience.circuitbreaker` |
+| **Package/Module** | `platform_challenges.<topic>.<challenge>` | `platform_challenges.distributed.idempotencyengine`, `platform_challenges.resilience.circuitbreaker` |
 | **ABC class** | `PascalCaseConceptName` | `CircuitBreaker`, `IdempotencyEngine`, `WebhookDelivery` |
 | **Protocol (if duck-typed)** | `PascalCaseName` | `Middleware`, `RetryPolicy`, `RateLimitStrategy` |
 | **Impl class** | `{ConceptName}Impl` | `CircuitBreakerImpl`, `IdempotencyEngineImpl` |
@@ -91,7 +91,7 @@ platform/<topic>/<challenge>/
 
 Before generating any challenge:
 
-1. **Scan existing challenges** — Read the README.md and PREPARATION.md to understand what concepts are already covered.
+1. **Scan existing challenges** — Read `README.md` and scan `platform_challenges/` directories to understand what concepts are already covered.
 2. **Check for duplicates** — If the user requests a concept that already exists, warn them and suggest a variation or different concept.
 3. **Determine difficulty tier** — Based on the concept's complexity:
 
@@ -421,7 +421,7 @@ class TestChallengeName(unittest.TestCase):
 
 ### Test Rules
 
-- **Module**: Same directory as the ABC (`platform/<topic>/<challenge>/test_challenge_name.py`).
+- **Module**: Same directory as the ABC (`platform_challenges/<topic>/<challenge>/test_challenge_name.py`).
 - **Class name**: `Test{ConceptName}` inheriting `unittest.TestCase`.
 - **Setup**: `setUp()` method creates the instance via `ChallengeName.of(...)`.
 - **Nested groups**: Use inner classes extending `unittest.TestCase`. Every challenge MUST have at least:
@@ -445,7 +445,7 @@ class TestChallengeName(unittest.TestCase):
 - **Test count**: Minimum 10 test methods across all nested groups (15+ for distributed challenges).
 - **Assertions**: Use `self.assertEqual`, `self.assertTrue`, `self.assertRaises`, `self.assertIsNotNone`, etc. from `unittest.TestCase`.
 - **Given/When/Then**: Use comments `# Given`, `# When`, `# Then` to structure test methods.
-- **Running**: `python -m unittest platform/<topic>/<challenge>/test_challenge_name.py` or `pytest`.
+- **Running**: `python3 -m unittest platform_challenges/<topic>/<challenge>/test_challenge_name.py` or `pytest`.
 
 ## Phase 4: guidelines.md Generation
 
@@ -870,11 +870,11 @@ def test_retry_exhaustion(self):
 ## Build & Test Commands
 
 - **Run all tests**: `pytest` or `python -m unittest discover`
-- **Run specific test file**: `pytest platform/resilience/circuitbreaker/test_circuit_breaker.py`
-- **Run specific test class**: `pytest platform/resilience/circuitbreaker/test_circuit_breaker.py::TestCircuitBreaker`
-- **Run specific nested test**: `pytest platform/resilience/circuitbreaker/test_circuit_breaker.py::TestCircuitBreaker::TestThreadSafety`
+- **Run specific test file**: `pytest platform_challenges/resilience/circuitbreaker/test_circuit_breaker.py`
+- **Run specific test class**: `pytest platform_challenges/resilience/circuitbreaker/test_circuit_breaker.py::TestCircuitBreaker`
+- **Run specific nested test**: `pytest platform_challenges/resilience/circuitbreaker/test_circuit_breaker.py::TestCircuitBreaker::TestThreadSafety`
 - **Run with verbose**: `pytest -v`
-- **Run with coverage**: `pytest --cov=platform`
+- **Run with coverage**: `pytest --cov=platform_challenges`
 - **Run specific async test**: `pytest -k "async"`
 - **Python version check**: `python --version` (should be 3.10+)
 
@@ -914,7 +914,7 @@ def test_retry_exhaustion(self):
 When generating a new challenge, verify ALL of the following:
 
 ### Structure & Conventions
-- [ ] Package is `platform.<topic>.<challenge>` (e.g., `distributed.idempotencyengine`)
+- [ ] Package is `platform_challenges.<topic>.<challenge>` (e.g., `platform_challenges.distributed.idempotencyengine`)
 - [ ] ABC has `@classmethod of(...)` factory
 - [ ] ABC has docstring describing thread-safety contract (and distributed safety for `distributed/` challenges)
 - [ ] All abstract methods have docstrings
@@ -929,7 +929,7 @@ When generating a new challenge, verify ALL of the following:
 - [ ] guidelines.md has all 10 sections
 - [ ] No third-party imports in any file (stdlib only)
 - [ ] Python 3.10+ compatible (union syntax, dataclass, etc.)
-- [ ] Files placed in correct single directory under `platform/<topic>/<challenge>/`
+- [ ] Files placed in correct single directory under `platform_challenges/<topic>/<challenge>/`
 
 ### Distributed & Resilience (for `distributed/` and `resilience/` challenges)
 - [ ] Challenge tests idempotency or failure handling

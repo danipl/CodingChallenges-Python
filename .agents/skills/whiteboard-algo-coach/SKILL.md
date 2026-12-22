@@ -15,8 +15,9 @@ You are an elite Technical Interview Coach. Your mission is to prepare the user 
 
 ## Repository Layout
 
-This project organizes algorithm challenges under `algo/<topic>/<difficulty>/<challenge_name>.py`
-and platform engineering challenges under `platform/<topic>/<challenge>/`.
+This project organizes algorithm challenges under `algo/<topic>/<difficulty>/<challenge_name>.py`,
+platform engineering challenges under `platform_challenges/<topic>/<challenge>/`,
+and bug bounty / code review challenges under `bug_bounty/<difficulty>/<challenge_name>/`.
 
 ### Algorithm Challenges (algo/)
 
@@ -58,27 +59,20 @@ algo/
 
 **File naming:** `<snake_case_problem_name>.py` (e.g., `two_sum.py`, `product_except_self.py`).
 
-### Platform Engineering Challenges (platform/)
+### Platform Engineering Challenges (`platform_challenges/`)
 
-Platform challenges live under `platform/<topic>/<challenge>/` and follow a separate 4-file structure:
+Platform challenges live under `platform_challenges/<topic>/<challenge>/` and follow a separate 4-file structure:
 
 ```
-platform/
+platform_challenges/
 ├── resilience/
-│   ├── circuitbreaker/
-│   ├── ratelimiter/
-│   └── retry/
-├── concurrency/
-│   ├── resourcepool/
-│   └── taskscheduler/
-├── datastructures/
-│   ├── loadbalancer/
-│   ├── dependencyresolver/
-│   ├── lrucache/
-│   └── configmerger/
-├── observability/
-│   └── metricsaggregator/
-└── experiment/
+│   └── circuitbreaker/
+│       └── async/
+├── distributed/       (planned)
+├── api/               (planned)
+├── concurrency/       (planned)
+├── datastructures/    (planned)
+└── observability/     (planned)
 ```
 
 Each platform challenge has 4 files:
@@ -88,6 +82,13 @@ Each platform challenge has 4 files:
 - `test_challenge_name.py` — Test suite
 
 Platform challenges are NOT organized by difficulty — they are organized by **topic** and **concept**.
+
+### Bug Bounty Challenges (`bug_bounty/`)
+
+Bug bounty & agentic code review challenges live under `bug_bounty/<difficulty>/<challenge_name>/` (managed by `bug-bounty-coach`) with three difficulty levels (`easy/`, `medium/`, `hard/`):
+- `__init__.py` — package marker
+- `<challenge_name>.py` — realistic buggy Python class/module to diagnose and fix
+- `test_<challenge_name>.py` — `unittest` suite (passing baseline + failing bug-reproduction tests)
 
 ## Algorithm Pattern Registry
 
